@@ -80,6 +80,17 @@ Open **http://localhost:8080**. The first visit asks you to create the admin acc
 
 To run it on a domain, add `APP_URL=https://testimonials.example.com` to `.env` and put it behind your usual reverse proxy (Caddy, Nginx, Traefik). The database, uploads and logs are kept in the `praisewall-storage` volume.
 
+**Use MariaDB or MySQL** instead of the built-in SQLite database: create an empty database, then add these lines to `.env`. `DB_HOST` must be reachable from inside the container, so `127.0.0.1` won't work.
+
+```ini
+DB_CONNECTION=mariadb   # or mysql
+DB_HOST=db.example.com
+DB_PORT=3306
+DB_DATABASE=praisewall
+DB_USERNAME=praisewall
+DB_PASSWORD=your-password
+```
+
 **Update to a new version:**
 
 ```bash
